@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b19">
+<title>DreamAI - AI Image Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b19;color:white;
+  font-family:Arial,sans-serif;
+  }
+  header{
+   padding:22px 18px;
+    border-bottom:1px solid #342542;
+     display:flex;justify-content:space-between;
+      align-items:center;
+      }
+      .logo{font-size:25px;font-weight:800;color:#c89aff}
+      .tag{font-size:11px;color:#bba8cc}
+      main{max-width:650px;margin:auto;padding:22px 17px}
+      h1{font-size:27px;margin-bottom:8px}
+      .sub{color:#b9a9c7;font-size:14px;line-height:1.5}
+      .panel{
+       background:#1b1425;border:1px solid #382747;
+        border-radius:16px;padding:17px;margin-top:20px;
+        }
+        label{display:block;font-size:14px;margin:16px 0 9px}
+        textarea,select{
+         width:100%;background:#100b19;color:white;
+          border:1px solid #493657;border-radius:10px;
+           padding:13px;font-size:14px;
+           }
+           textarea{height:115px;resize:vertical}
+           .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+           .choice{
+            padding:13px;border:1px solid #493657;
+             border-radius:10px;background:#21182d;
+              color:white;cursor:pointer;
+              }
+              .choice.active{border:2px solid #b879f5;background:#332044}
+              button{cursor:pointer}
+              .generate{
+               width:100%;padding:15px;margin-top:20px;
+                background:linear-gradient(100deg,#813bc1,#b35ee9);
+                 border:0;border-radius:11px;color:white;
+                  font-weight:bold;font-size:16px;
+                  }
+                  .note{font-size:12px;color:#b9a9c7;line-height:1.5}
+                  #result{
+                   display:none;margin-top:18px;padding:15px;
+                    border-radius:12px;background:#2b2037;
+                     overflow-wrap:anywhere;
+                     }
+                     footer{text-align:center;padding:25px;color:#93859f;font-size:12px}
+                     </style>
+                     </head>
+                     <body>
+                     <header>
+                      <div>
+                        <div class="logo">✦ DREAMAI</div>
+                          <div class="tag">YOUR AI IMAGE STUDIO</div>
+                           </div>
+                            <div class="tag">18+ CONCEPT</div>
+                            </header>
+
+                            <main>
+                             <h1>Create something amazing.</h1>
+                              <p class="sub">Describe your idea and prepare an image-generation request.</p>
+
+                               <section class="panel">
+                                 <label for="prompt">Describe your image</label>
+                                   <textarea id="prompt" placeholder="Example: A fictional adult fashion model wearing an elegant black evening dress, cinematic studio lighting..."></textarea>
+
+                                     <label>Choose your style</label>
+                                       <div class="grid">
+                                          <button class="choice active" id="realistic" onclick="choose('realistic')">📷 Realistic</button>
+                                             <button class="choice" id="glamour" onclick="choose('glamour')">✨ Glamour</button>
+                                               </div>
+
+                                                 <label for="size">Image size</label>
+                                                   <select id="size">
+                                                      <option value="1:1">Square (1:1)</option>
+                                                         <option value="9:16">Portrait (9:16)</option>
+                                                            <option value="16:9">Landscape (16:9)</option>
+                                                              </select>
+
+                                                                <button class="generate" onclick="previewPrompt()">✦ Prepare Image Request</button>
+
+                                                                  <p class="note">For fictional adult characters only. No minors, non-consensual intimate imagery or sexual deepfakes.</p>
+
+                                                                    <div id="result">
+                                                                       <strong>Request prepared!</strong>
+                                                                          <p id="output" class="note"></p>
+                                                                             <p class="note">Demo mode: An image-generation API has not yet been connected.</p>
+                                                                               </div>
+                                                                                </section>
+                                                                                </main>
+
+                                                                                <footer>DreamAI © 2026 · Your creative image studio</footer>
+
+                                                                                <script>
+                                                                                let style = "Realistic";
+                                                                                function choose(type){
+                                                                                 style = type === "glamour" ? "Glamour photography" : "Photorealistic";
+                                                                                  document.getElementById("realistic").classList.toggle("active",type==="realistic");
+                                                                                   document.getElementById("glamour").classList.toggle("active",type==="glamour");
+                                                                                   }
+                                                                                   function previewPrompt(){
+                                                                                    const prompt = document.getElementById("prompt").value.trim();
+                                                                                     const result = document.getElementById("result");
+                                                                                      if(!prompt){
+                                                                                        alert("Please describe your image first.");
+                                                                                          return;
+                                                                                           }
+                                                                                            document.getElementById("output").textContent =
+                                                                                             "Style: "+style+" | Size: "+document.getElementById("size").value+
+                                                                                              " | Description: "+prompt;
+                                                                                               result.style.display="block";
+                                                                                               }
+                                                                                               </script>
+                                                                                               </body>
+                                                                                               </html>
+                                                                                               
